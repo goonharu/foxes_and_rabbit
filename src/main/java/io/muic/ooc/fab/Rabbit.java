@@ -3,7 +3,7 @@ package io.muic.ooc.fab;
 import java.util.List;
 import java.util.Random;
 
-public class Rabbit {
+public class Rabbit extends Animal {
     // Characteristics shared by all rabbits (class variables).
 
     // The age at which a rabbit can start to breed.
@@ -19,7 +19,7 @@ public class Rabbit {
 
     // Individual characteristics (instance fields).
     // The rabbit's age.
-    private int age;
+//    private int age;
     // Whether the rabbit is alive or not.
     private boolean alive;
     // The rabbit's position.
@@ -36,12 +36,11 @@ public class Rabbit {
      * @param location The location within the field.
      */
     public Rabbit(boolean randomAge, Field field, Location location) {
-        age = 0;
         alive = true;
         this.field = field;
         setLocation(location);
         if (randomAge) {
-            age = RANDOM.nextInt(MAX_AGE);
+            setAge(RANDOM.nextInt(getMaxAge()));
         }
     }
 
@@ -114,8 +113,8 @@ public class Rabbit {
      * Increase the age. This could result in the rabbit's death.
      */
     private void incrementAge() {
-        age++;
-        if (age > MAX_AGE) {
+        setAge(getAge() + 1);
+        if (getAge() > getMaxAge()) {
             setDead();
         }
     }
@@ -157,6 +156,10 @@ public class Rabbit {
      * @return true if the rabbit can breed, false otherwise.
      */
     private boolean canBreed() {
-        return age >= BREEDING_AGE;
+        return getAge() >= BREEDING_AGE;
+    }
+
+    public int getMaxAge() {
+        return MAX_AGE;
     }
 }
