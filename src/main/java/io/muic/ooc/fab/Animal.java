@@ -17,4 +17,6 @@ abstract class Animal {
     }
 
     abstract public int getMaxAge();
+
+    abstract public int getBreedingAge();
 }

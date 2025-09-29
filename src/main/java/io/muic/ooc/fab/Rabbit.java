@@ -156,10 +156,14 @@ public class Rabbit extends Animal {
      * @return true if the rabbit can breed, false otherwise.
      */
     private boolean canBreed() {
-        return getAge() >= BREEDING_AGE;
+        return getAge() >= getBreedingAge();
     }
 
     public int getMaxAge() {
         return MAX_AGE;
+    }
+
+    public int getBreedingAge() {
+        return BREEDING_AGE;
     }
 }

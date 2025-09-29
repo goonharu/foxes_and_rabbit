@@ -192,7 +192,7 @@ public class Fox extends Animal {
      * A fox can breed if it has reached the breeding age.
      */
     private boolean canBreed() {
-        return getAge() >= BREEDING_AGE;
+        return getAge() >= getBreedingAge();
     }
 
     /**
@@ -209,5 +209,9 @@ public class Fox extends Animal {
 
     public int getMaxAge() {
         return MAX_AGE;
+    }
+
+    public int getBreedingAge() {
+        return BREEDING_AGE;
     }
 }
