@@ -51,7 +51,7 @@ public class Fox extends Animal {
      *
      * @param newFoxes A list to return newly born foxes.
      */
-    public void hunt(List<Fox> newFoxes) {
+    public void act(List<Actor> newFoxes) {
         incrementAge();
         incrementHunger();
         if (isAlive()) {
@@ -112,7 +112,7 @@ public class Fox extends Animal {
      *
      * @param newFoxes A list to return newly born foxes.
      */
-    private void giveBirth(List<Fox> newFoxes) {
+    private void giveBirth(List<Actor> newFoxes) {
         // New foxes are born into adjacent locations.
         // Get a list of adjacent free locations.
         List<Location> free = getField().getFreeAdjacentLocations(getLocation());

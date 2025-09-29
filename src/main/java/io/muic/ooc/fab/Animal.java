@@ -2,8 +2,9 @@ package io.muic.ooc.fab;
 
 
 import java.util.Random;
+import java.util.List;
 
-abstract class Animal {
+public abstract class Animal extends Actor {
 
     // the field of the animal
     private Field field;
@@ -91,4 +92,6 @@ abstract class Animal {
     abstract public double getBreedingProbability();
 
     abstract public int getMaxLitterSize();
+
+    abstract public void act(List<Actor> newAnimals);
 }
