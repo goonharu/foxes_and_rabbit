@@ -14,8 +14,6 @@ public class Rabbit extends Animal {
     private static final double BREEDING_PROBABILITY = 0.12;
     // The maximum number of births.
     private static final int MAX_LITTER_SIZE = 4;
-    // A shared random number generator to control breeding.
-    private static final Random RANDOM = new Random();
 
 
     /**
@@ -31,7 +29,7 @@ public class Rabbit extends Animal {
         super(field, location);
         setLocation(location);
         if (randomAge) {
-            setAge(RANDOM.nextInt(getMaxAge()));
+            setAge(getRandom().nextInt(getMaxAge()));
         }
     }
 
@@ -57,16 +55,6 @@ public class Rabbit extends Animal {
     }
 
     /**
-     * Increase the age. This could result in the rabbit's death.
-     */
-    private void incrementAge() {
-        setAge(getAge() + 1);
-        if (getAge() > getMaxAge()) {
-            setDead();
-        }
-    }
-
-    /**
      * Check whether or not this rabbit is to give birth at this step. New
      * births will be made into free adjacent locations.
      *
@@ -84,27 +72,6 @@ public class Rabbit extends Animal {
         }
     }
 
-    /**
-     * Generate a number representing the number of births, if it can breed.
-     *
-     * @return The number of births (may be zero).
-     */
-    private int breed() {
-        int births = 0;
-        if (canBreed() && RANDOM.nextDouble() <= getBreedingProbability()) {
-            births = RANDOM.nextInt(getMaxLitterSize()) + 1;
-        }
-        return births;
-    }
-
-    /**
-     * A rabbit can breed if it has reached the breeding age.
-     *
-     * @return true if the rabbit can breed, false otherwise.
-     */
-    private boolean canBreed() {
-        return getAge() >= getBreedingAge();
-    }
 
     public int getMaxAge() {
         return MAX_AGE;

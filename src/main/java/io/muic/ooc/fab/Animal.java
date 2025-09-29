@@ -1,6 +1,8 @@
 package io.muic.ooc.fab;
 
 
+import java.util.Random;
+
 abstract class Animal {
 
     // the field of the animal
@@ -11,6 +13,8 @@ abstract class Animal {
     private int age;
     // whether the animal is alive or not
     private boolean alive;
+    // random number generator for control breeding
+    private static final Random rand = new Random();
 
     public Animal(Field field, Location location) {
         alive = true;
@@ -19,12 +23,8 @@ abstract class Animal {
         age = 0;
     }
 
-    protected void setAge(int age) {
-        this.age = age;
-    }
-
-    protected int getAge() {
-        return age;
+    protected Random getRandom() {
+        return rand;
     }
 
     protected Field getField() {
@@ -54,6 +54,34 @@ abstract class Animal {
             location = null;
             field = null;
         }
+    }
+
+    protected void setAge(int age) {
+        this.age = age;
+    }
+
+    protected int getAge() {
+        return age;
+    }
+
+
+    protected boolean canBreed() {
+        return getAge() >= getBreedingAge();
+    }
+
+    protected void incrementAge() {
+        setAge(getAge() + 1);
+        if (getAge() > getMaxAge()) {
+            setDead();
+        }
+    }
+
+    protected int breed() {
+        int births = 0;
+        if (canBreed() && rand.nextDouble() <= getBreedingProbability()) {
+            births = rand.nextInt(getMaxLitterSize()) + 1;
+        }
+        return births;
     }
 
     abstract public int getMaxAge();
