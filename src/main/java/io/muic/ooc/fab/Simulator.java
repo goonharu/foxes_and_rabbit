@@ -55,6 +55,7 @@ public class Simulator {
 
         // Create a view of the state of each location in the field.
         view = new SimulatorView(depth, width);
+        // no longer depends on rabbit and foxes individually
         for (AnimalType type : AnimalType.values()) {
             view.setColor(type.getAnimalClass(), type.getColor());
         }
@@ -161,7 +162,7 @@ public class Simulator {
                 Location location = new Location(row, col);
 
                 for (AnimalType type : AnimalType.values()) {
-                    if (RANDOM.nextDouble() <= type.getBreedProbability()) {
+                    if (RANDOM.nextDouble() <= type.getSpawnProbability()) {
                         Animal animal = type.create(field, location);
                         actors.add(animal);
                         break;

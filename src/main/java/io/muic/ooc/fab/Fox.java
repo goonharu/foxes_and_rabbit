@@ -15,11 +15,6 @@ public class Fox extends Animal {
     private static final double BREEDING_PROBABILITY = 0.08;
     // The maximum number of births.
     private static final int MAX_LITTER_SIZE = 2;
-    // The food value of a single rabbit. In effect, this is the
-    // number of steps a fox can go before it has to eat again.
-    private static final int RABBIT_FOOD_VALUE = 9;
-
-
     // Individual characteristics (instance fields).
     // The fox's food level, which is increased by eating rabbits.
     private int foodLevel;
@@ -36,12 +31,14 @@ public class Fox extends Animal {
         // constructor from the parent class - Animal
         super(field, location);
         setLocation(location);
+        // no longer needs the foodvalueperkill constant in this fox class anymore
+        int maxFood = AnimalType.FOX.getFoodValuePerKill();
         if (randomAge) {
             setAge(getRandom().nextInt(getMaxAge()));
-            foodLevel = getRandom().nextInt(RABBIT_FOOD_VALUE);
+            foodLevel = getRandom().nextInt(Math.max(1, maxFood));
         } else {
             // leave age at 0
-            foodLevel = getRandom().nextInt(RABBIT_FOOD_VALUE);
+            foodLevel = getRandom().nextInt(Math.max(1, maxFood));
         }
     }
 
@@ -88,18 +85,21 @@ public class Fox extends Animal {
      *
      * @return Where food was found, or null if it wasn't.
      */
+    // No longer specific to rabbit. As long as the animal is inside the preyType, the fox can eat it
     private Location findFood() {
-        List<Location> adjacent = getField().adjacentLocations(getLocation());
-        Iterator<Location> it = adjacent.iterator();
-        while (it.hasNext()) {
-            Location where = it.next();
-            Object animal = getField().getObjectAt(where);
-            if (animal instanceof Rabbit) {
-                Rabbit rabbit = (Rabbit) animal;
-                if (rabbit.isAlive()) {
-                    rabbit.setDead();
-                    foodLevel = RABBIT_FOOD_VALUE;
-                    return where;
+        for (Location where: getField().adjacentLocations(getLocation())) {
+            Object obj = getField().getObjectAt(where);
+            if (obj instanceof Animal) {
+                Animal prey = (Animal) obj;
+                if (prey.isAlive()) {
+                    // Determine the prey's AnimalType
+                    AnimalType preyType = AnimalType.fromClass(prey.getClass());
+                    // Determine whether the fox can eat this animal type
+                    if (preyType != null && AnimalType.FOX.getPreyTypes().contains(preyType)) {
+                        prey.setDead();
+                        foodLevel = AnimalType.FOX.getFoodValuePerKill();
+                        return where;
+                    }
                 }
             }
         }
