@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Iterator;
 import java.util.Random;
 
+// I can create another abstract for predator?
 public class Fox extends Animal {
     // Characteristics shared by all foxes (class variables).
 

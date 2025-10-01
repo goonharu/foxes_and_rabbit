@@ -6,6 +6,6 @@ public class Main extends SscAssignment {
 
     public static void main(String[] args) {
         var simulator = new Simulator();
-        simulator.runLongSimulation();
+        simulator.simulate(10000);
     }
 }

@@ -26,6 +26,8 @@ public class Simulator {
     private int step;
     // A graphical view of the simulation.
     private SimulatorView view;
+    // List of Observers
+    private final List<SimulationObserver> observers = new ArrayList<>();
     // Random generator
     private static final Random RANDOM = new Random();
 
@@ -59,6 +61,8 @@ public class Simulator {
         for (AnimalType type : AnimalType.values()) {
             view.setColor(type.getAnimalClass(), type.getColor());
         }
+        // You can have as many observers as you want
+        addObserver(view);
         view.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {
@@ -92,6 +96,23 @@ public class Simulator {
 
         // Setup a valid starting point.
         reset();
+    }
+
+    // Observer methods
+    public void addObserver(SimulationObserver obs) {
+        if (obs != null) observers.add(obs);
+    }
+
+    // For fail-safe when you wanna remove observers
+    public void removeObserver(SimulationObserver obs) {
+        observers.remove(obs);
+    }
+
+    // Simulator no longer have direct connection to SimulatorView
+    public void notifyObservers(int step, Field field) {
+        for (SimulationObserver obs : observers) {
+            obs.update(step, field);
+        }
     }
 
     /**
@@ -136,7 +157,7 @@ public class Simulator {
         // Add the newly born animals to the main lists.
         actors.addAll(newActors);
 
-        view.showStatus(step, field);
+        notifyObservers(step, field);
     }
 
     /**
@@ -147,8 +168,8 @@ public class Simulator {
         actors.clear();
         populate();
 
-        // Show the starting state in the view.
-        view.showStatus(step, field);
+//        // Show the starting state in the view.
+        notifyObservers(step, field);
     }
 
     /**

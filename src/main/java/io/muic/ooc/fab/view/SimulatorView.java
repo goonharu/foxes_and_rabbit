@@ -3,6 +3,7 @@ package io.muic.ooc.fab.view;
 
 import io.muic.ooc.fab.Field;
 import io.muic.ooc.fab.FieldStats;
+import io.muic.ooc.fab.SimulationObserver;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -16,7 +17,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-public class SimulatorView extends JFrame {
+public class SimulatorView extends JFrame implements SimulationObserver {
 
     // Colors used for empty locations.
     private static final Color EMPTY_COLOR = Color.white;
@@ -89,7 +90,7 @@ public class SimulatorView extends JFrame {
      * @param step  Which iteration step it is.
      * @param field The field whose status is to be displayed.
      */
-    public void showStatus(int step, Field field) {
+    private void showStatus(int step, Field field) {
         if (!isVisible()) {
             setVisible(true);
         }
@@ -123,6 +124,12 @@ public class SimulatorView extends JFrame {
      */
     public boolean isViable(Field field) {
         return stats.isViable(field);
+    }
+
+    // from Simulation Observer
+    @Override
+    public void update(int step, Field field) {
+        showStatus(step, field);
     }
 
     /**
