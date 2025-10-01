@@ -6,7 +6,8 @@ import java.util.Set;
 public enum AnimalType {
     // I can now add as many animals as I want here with different initiation - color, spawnProbability, the species, preyType, foodvalueperkill
     RABBIT(Rabbit.class, Color.ORANGE, 0.08, (field, location) -> new Rabbit(true, field, location), Set.of(), 0),
-    FOX(Fox.class, Color.BLUE, 0.02, (field, location) -> new Fox(true, field, location), Set.of(RABBIT), 9);
+    FOX(Fox.class, Color.BLUE, 0.02, (field, location) -> new Fox(true, field, location), Set.of(RABBIT), 9),
+    TIGER(Tiger.class, Color.RED, 0.005, (field, location) -> new Tiger(true,field, location), Set.of(RABBIT, FOX), 10);
 
     private final Class<? extends Animal> animalClass;
     private final Color color;

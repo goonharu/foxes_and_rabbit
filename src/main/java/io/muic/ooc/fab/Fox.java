@@ -1,8 +1,7 @@
 package io.muic.ooc.fab;
 
 import java.util.List;
-import java.util.Iterator;
-import java.util.Random;
+
 
 // I can create another abstract for predator?
 public class Fox extends Animal {
@@ -49,6 +48,7 @@ public class Fox extends Animal {
      *
      * @param newFoxes A list to return newly born foxes.
      */
+    @Override
     public void act(List<Actor> newFoxes) {
         incrementAge();
         incrementHunger();
@@ -126,14 +126,17 @@ public class Fox extends Animal {
     }
 
 
+    @Override
     public int getMaxAge() {
         return MAX_AGE;
     }
 
+    @Override
     public int getBreedingAge() {
         return BREEDING_AGE;
     }
 
+    @Override
     public double getBreedingProbability() {
         return BREEDING_PROBABILITY;
     }

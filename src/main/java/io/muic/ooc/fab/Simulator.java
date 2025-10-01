@@ -168,7 +168,7 @@ public class Simulator {
         actors.clear();
         populate();
 
-//        // Show the starting state in the view.
+        // Show the starting state in the view.
         notifyObservers(step, field);
     }
 
