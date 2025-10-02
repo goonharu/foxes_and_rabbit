@@ -7,17 +7,18 @@ public enum AnimalType {
     // I can now add as many animals as I want here with different initiation - color, spawnProbability, the species, preyType, foodvalueperkill
     RABBIT(Rabbit.class, Color.ORANGE, 0.08, (field, location) -> new Rabbit(true, field, location), Set.of(), 0),
     FOX(Fox.class, Color.BLUE, 0.02, (field, location) -> new Fox(true, field, location), Set.of(RABBIT), 9),
-    TIGER(Tiger.class, Color.RED, 0.005, (field, location) -> new Tiger(true,field, location), Set.of(RABBIT, FOX), 10);
+    TIGER(Tiger.class, Color.RED, 0.005, (field, location) -> new Tiger(true,field, location), Set.of(RABBIT, FOX), 10),
+    HUNTER(Hunter.class, Color.GREEN, 0.001, (field, location) -> new Hunter(field, location), Set.of(), 0);
 
-    private final Class<? extends Animal> animalClass;
+    private final Class<? extends Actor> actorClass;
     private final Color color;
     private final double spawnProbability;
-    private final AnimalFactory factory;
+    private final ActorFactory factory;
     private final Set<AnimalType> preyTypes;
     private final int foodValuePerKill;
 
-    AnimalType(Class<? extends Animal> animalClass, Color color, double spawnProbability, AnimalFactory factory, Set<AnimalType> preyTypes, int foodValuePerKill) {
-        this.animalClass = animalClass;
+    AnimalType(Class<? extends Actor> actorClass, Color color, double spawnProbability, ActorFactory factory, Set<AnimalType> preyTypes, int foodValuePerKill) {
+        this.actorClass = actorClass;
         this.color = color;
         this.spawnProbability = spawnProbability;
         this.factory = factory;
@@ -33,8 +34,8 @@ public enum AnimalType {
         return foodValuePerKill;
     }
 
-    public Class<? extends Animal> getAnimalClass() {
-        return animalClass;
+    public Class<? extends Actor> getActorClass() {
+        return actorClass;
     }
 
     public Color getColor() {
@@ -45,18 +46,18 @@ public enum AnimalType {
         return spawnProbability;
     }
 
-    public Animal create(Field field, Location location) {
+    public Actor create(Field field, Location location) {
         return factory.create(field, location);
     }
 
     public static AnimalType fromClass(Class<?> type) {
         for (AnimalType t : values()) {
-            if (t.animalClass.equals(type)) return t;
+            if (t.actorClass.equals(type)) return t;
         }
         return null;
     }
 
-    public interface AnimalFactory {
-        Animal create(Field field, Location location);
+    public interface ActorFactory {
+        Actor create(Field field, Location location);
     }
 }

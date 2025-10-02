@@ -9,6 +9,8 @@ import java.util.Random;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.logging.Logger;
+import java.util.logging.Level;
 
 public class Simulator {
 
@@ -30,6 +32,9 @@ public class Simulator {
     private final List<SimulationObserver> observers = new ArrayList<>();
     // Random generator
     private static final Random RANDOM = new Random();
+
+    // to log error
+    private static final Logger logger = Logger.getLogger(Simulator.class.getName());
 
     /**
      * Construct a simulation field with default size.
@@ -59,7 +64,7 @@ public class Simulator {
         view = new SimulatorView(depth, width);
         // no longer depends on rabbit and foxes individually
         for (AnimalType type : AnimalType.values()) {
-            view.setColor(type.getAnimalClass(), type.getColor());
+            view.setColor(type.getActorClass(), type.getColor());
         }
         // You can have as many observers as you want
         addObserver(view);
@@ -111,7 +116,11 @@ public class Simulator {
     // Simulator no longer have direct connection to SimulatorView
     public void notifyObservers(int step, Field field) {
         for (SimulationObserver obs : observers) {
-            obs.update(step, field);
+            try {
+                obs.update(step, field);
+            } catch (Exception e) {
+                logger.log(Level.WARNING, "Observer Failed: " + obs.getClass().getSimpleName());
+            }
         }
     }
 
@@ -184,8 +193,8 @@ public class Simulator {
 
                 for (AnimalType type : AnimalType.values()) {
                     if (RANDOM.nextDouble() <= type.getSpawnProbability()) {
-                        Animal animal = type.create(field, location);
-                        actors.add(animal);
+                        Actor actor = type.create(field, location);
+                        actors.add(actor);
                         break;
                     }
                 }

@@ -44,10 +44,12 @@ public abstract class Animal extends Actor {
         field.place(this, newLocation);
     }
 
+    @Override
     protected boolean isAlive() {
         return alive;
     }
 
+    @Override
     protected void setDead() {
         alive = false;
         if (location != null) {
