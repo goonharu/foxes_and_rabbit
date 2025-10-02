@@ -68,6 +68,7 @@ public class Simulator {
         }
         // You can have as many observers as you want
         addObserver(view);
+        addObserver(new FileLogger("logs/population.csv"));
         view.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {
