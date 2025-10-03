@@ -5,31 +5,39 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 
-public class FileLogger  implements SimulationObserver {
+public class FileLogger implements SimulationObserver, Closeable {
 
-    private final File file;
     private final PrintWriter out;
     private boolean headerWritten = false;
 
     private final List<AnimalType> animalColumns;
 
     public FileLogger(String filePath) {
+        this(createWriter(filePath),
+                Arrays.stream(AnimalType.values())
+                        .filter(t -> Animal.class.isAssignableFrom(t.getActorClass()))
+                        .collect(Collectors.toList()));
+    }
+
+    public FileLogger(Writer writer, List<AnimalType> animalColumns) {
+        this.out = new PrintWriter(new BufferedWriter(Objects.requireNonNull(writer, "writer")));
+        this.animalColumns = Collections.unmodifiableList(new ArrayList<>(animalColumns));
+    }
+
+    private static Writer createWriter(String filePath) {
         try {
-            this.file = new File(filePath);
+            File f = new File(filePath);
             // ensure parent dir exists
-            File parent = file.getParentFile();
+            File parent = f.getParentFile();
             if (parent != null) parent.mkdirs();
 
-            this.out = new PrintWriter(new BufferedWriter(new FileWriter(file, false)));
-
-            // Filter only types whose class is an Animal (skip Hunter)
-            this.animalColumns = Arrays.stream(AnimalType.values()).filter(t -> Animal.class.isAssignableFrom(t.getActorClass())).collect(Collectors.toUnmodifiableList());
-
-            Runtime.getRuntime().addShutdownHook(new Thread(this::closeQuietly));
+            // overwrite each run; pass 'true' to append
+            return new FileWriter(f, false);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to open log file: " + filePath);
+            throw new UncheckedIOException("Failed to open log file: " + filePath, e);
         }
     }
+
     @Override
     public void update(int step, Field field) {
         if (!headerWritten) {
@@ -37,44 +45,37 @@ public class FileLogger  implements SimulationObserver {
             headerWritten = true;
         }
 
-        // Count current populations by class
-        Map<Class<?>, Integer> counts = new HashMap<>();
-        for (int row = 0; row < field.getDepth(); row++) {
-            for (int col = 0; col < field.getWidth(); col++) {
-                Object obj = field.getObjectAt(row, col);
-                if (obj instanceof Animal) {
-                    counts.merge(obj.getClass(), 1, Integer::sum);
-                }
-            }
-        }
+        // Shared Counter from EcosystemCount
+        EcosystemCounts c = EcosystemCounts.fromField(field);
 
-        StringBuilder sb = new StringBuilder();
-        sb.append(step);
+        StringBuilder row = new StringBuilder().append(step);
         for (AnimalType t : animalColumns) {
-            int c = counts.getOrDefault(t.getActorClass(), 0);
-            sb.append(',').append(c);
+            int value;
+            switch (t) {
+                case RABBIT: value = c.getRabbit(); break;
+                case FOX: value = c.getFox(); break;
+                case TIGER: value = c.getTiger(); break;
+                default: value = 0; break;
+            }
+            row.append(',').append(value);
         }
-        out.println(sb.toString());
+        out.println(row.toString());
         out.flush();
     }
 
     private void writeHeader() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("step");
+        StringBuilder header = new StringBuilder("step");
         for (AnimalType t : animalColumns) {
-            String name = t.getActorClass().getSimpleName();
-            sb.append(',').append(name);
+            header.append(',').append(t.getActorClass().getSimpleName());
         }
-        out.println(sb.toString());
+        out.println(header.toString());
         out.flush();
     }
 
-    private void closeQuietly() {
-        try {
-            out.flush();
-        } catch (Exception ignored) {}
-        try {
-            out.close();
-        } catch (Exception ignored) {}
+
+    @Override
+    public void close() {
+        try { out.flush(); } catch (Exception ignored) {}
+        out.close();
     }
 }
