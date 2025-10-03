@@ -2,14 +2,15 @@ package io.muic.ooc.fab;
 
 import java.io.*;
 import java.util.*;
+import java.util.logging.Logger;
+import java.util.logging.Level;
 import java.util.stream.Collectors;
-
 
 public class FileLogger implements SimulationObserver, Closeable {
 
     private final PrintWriter out;
     private boolean headerWritten = false;
-
+    private static final Logger LOGGER = Logger.getLogger(FileLogger.class.getName());
     private final List<AnimalType> animalColumns;
 
     public FileLogger(String filePath) {
@@ -34,7 +35,8 @@ public class FileLogger implements SimulationObserver, Closeable {
             // overwrite each run; pass 'true' to append
             return new FileWriter(f, false);
         } catch (IOException e) {
-            throw new UncheckedIOException("Failed to open log file: " + filePath, e);
+            LOGGER.log(Level.SEVERE, "Failed to open log file: " + filePath, e);
+            throw new IllegalStateException("Logger cannot continue without a file", e);
         }
     }
 
