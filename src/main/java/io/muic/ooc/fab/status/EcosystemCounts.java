@@ -1,4 +1,7 @@
-package io.muic.ooc.fab;
+package io.muic.ooc.fab.status;
+
+import io.muic.ooc.fab.animals.Animal;
+import io.muic.ooc.fab.animals.AnimalType;
 
 public class EcosystemCounts {
 

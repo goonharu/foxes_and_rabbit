@@ -1,5 +1,8 @@
-package io.muic.ooc.fab;
+package io.muic.ooc.fab.animals;
 
+
+import io.muic.ooc.fab.status.Field;
+import io.muic.ooc.fab.status.Location;
 
 import java.util.Random;
 import java.util.List;
@@ -45,12 +48,12 @@ public abstract class Animal extends Actor {
     }
 
     @Override
-    protected boolean isAlive() {
+    public boolean isAlive() {
         return alive;
     }
 
     @Override
-    protected void setDead() {
+    public void setDead() {
         alive = false;
         if (location != null) {
             field.clear(getLocation());

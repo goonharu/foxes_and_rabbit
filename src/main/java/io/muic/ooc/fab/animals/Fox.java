@@ -1,4 +1,7 @@
-package io.muic.ooc.fab;
+package io.muic.ooc.fab.animals;
+
+import io.muic.ooc.fab.status.Field;
+import io.muic.ooc.fab.status.Location;
 
 import java.util.List;
 

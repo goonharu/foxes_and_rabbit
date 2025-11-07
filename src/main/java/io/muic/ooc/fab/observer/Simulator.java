@@ -1,6 +1,11 @@
-package io.muic.ooc.fab;
+package io.muic.ooc.fab.observer;
 
 
+import io.muic.ooc.fab.status.Field;
+import io.muic.ooc.fab.status.Location;
+import io.muic.ooc.fab.animals.Actor;
+import io.muic.ooc.fab.animals.AnimalType;
+import io.muic.ooc.fab.view.FileLogger;
 import io.muic.ooc.fab.view.SimulatorView;
 
 import java.awt.event.WindowEvent;

@@ -1,4 +1,10 @@
-package io.muic.ooc.fab;
+package io.muic.ooc.fab.view;
+
+import io.muic.ooc.fab.animals.Animal;
+import io.muic.ooc.fab.animals.AnimalType;
+import io.muic.ooc.fab.status.EcosystemCounts;
+import io.muic.ooc.fab.status.Field;
+import io.muic.ooc.fab.observer.SimulationObserver;
 
 import java.io.*;
 import java.util.*;

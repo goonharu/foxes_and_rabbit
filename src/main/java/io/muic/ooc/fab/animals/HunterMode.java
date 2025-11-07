@@ -1,4 +1,4 @@
-package io.muic.ooc.fab;
+package io.muic.ooc.fab.animals;
 /**
  * Hunter is immortal and acts as an ecosystem guardian.
  * - IDLE: just wanders, no killing.
